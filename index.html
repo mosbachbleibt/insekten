@@ -36,7 +36,7 @@ footer a{color:#8a8a8a}
 <a class="btn" id="sp" href="https://open.spotify.com/track/7JmKSAJHt5OI72OYY4Ligh">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#000"/><path d="M6.5 9.3c3.7-1.1 8-.8 11.2 1.1M7.2 12.4c3-.9 6.5-.6 9.1.9M7.9 15.3c2.4-.6 5-.4 7 .8" stroke="#1ed760" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
 Auf Spotify anhören</a>
-<div id="alt">Spotify hat sich nicht geöffnet?<a id="a1" href="#">Hier tippen: außerhalb von Instagram öffnen</a><a id="a2" class="w" href="https://open.spotify.com/track/7JmKSAJHt5OI72OYY4Ligh">oder im Browser anhören</a></div>
+<div id="alt">Nur die Vorschau zu sehen?<a id="a1" href="#">Direkt in der Spotify-App öffnen</a><a id="a2" class="w" href="#">oder außerhalb von Instagram öffnen</a></div>
 <p class="h">Gib dem Song mindestens 30 Sekunden,<br>sich zu entfalten.</p>
 </main>
 <footer><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="#" id="ce">Messung ausschalten</a></footer>
@@ -71,12 +71,13 @@ let left=false;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)left=true});
 addEventListener('pagehide',()=>{left=true});
 if(/Android/i.test(ua)){sp.href='intent://'+web.slice(8)+'#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url='+encodeURIComponent(web)+';end'}
-else if(/iPhone|iPad|iPod/.test(ua)&&/Instagram/.test(ua)){sp.href='spotify:track:'+web.split('/track/')[1];document.getElementById('a1').href='instagram://extbrowser/?url='+encodeURIComponent(web)}
+const igios=/iPhone|iPad|iPod/.test(ua)&&/Instagram/.test(ua);
+if(igios){document.getElementById('a1').href='spotify:track:'+web.split('/track/')[1];document.getElementById('a2').href='instagram://extbrowser/?url='+encodeURIComponent(web)}
 const ios=/iPhone|iPad|iPod/.test(ua),wait=!/Android/i.test(ua)&&(!ios||/FBAN|FBAV/.test(ua))&&sp.href===web;
 sp.onclick=e=>{
  const ok=on&&window.fbq;
  if(ok)fbq('track','ViewContent',{content_name:'INSEKTEN Spotify-Klick',content_type:'product'});
- if(sp.href.indexOf('spotify:')===0){left=false;setTimeout(()=>{if(!left&&!document.hidden)document.getElementById('alt').style.display='block'},1200);setTimeout(()=>{if(!left&&!document.hidden)location.href=web},6000)}
+ if(igios){document.getElementById('alt').style.display='block'}
  else if(ok&&wait){e.preventDefault();setTimeout(()=>{location.href=web},500)}
 };
 }</script>
