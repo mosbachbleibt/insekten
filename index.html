@@ -75,6 +75,8 @@ const igios=/iPhone|iPad|iPod/.test(ua)&&/Instagram/.test(ua);
 if(igios){document.getElementById('a1').href='spotify:track:'+web.split('/track/')[1];document.getElementById('a2').href='instagram://extbrowser/?url='+encodeURIComponent(web)}
 const ios=/iPhone|iPad|iPod/.test(ua),wait=!/Android/i.test(ua)&&(!ios||/FBAN|FBAV/.test(ua))&&sp.href===web;
 let sent=false;
+setTimeout(()=>{if(on&&window.fbq&&!document.hidden)fbq('trackCustom','Blieb3Sekunden')},3000);
+let t1=false;addEventListener('touchstart',()=>{if(t1||!(on&&window.fbq))return;t1=true;fbq('trackCustom','SeiteBeruehrt')},{passive:true});
 const hit=()=>{if(sent||!(on&&window.fbq))return;sent=true;fbq('track','ViewContent',{content_name:'INSEKTEN Spotify-Klick',content_type:'product'})};
 sp.addEventListener('touchstart',hit,{passive:true});
 sp.addEventListener('mousedown',hit);
