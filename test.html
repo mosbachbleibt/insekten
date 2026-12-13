@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Test: Spotify-App öffnen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e0e0e;color:#f4f4f4;font:17px/1.45 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;padding:24px 20px 60px}
+main{max-width:440px;margin:0 auto}
+h1{font-size:24px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 20px;color:#cfcfcf}
+a.b{display:flex;align-items:center;gap:14px;min-height:64px;border-radius:14px;background:#1ed760;color:#000;font-weight:700;font-size:18px;text-decoration:none;padding:10px 18px;margin:0 0 6px}
+a.b span{flex:none;width:36px;height:36px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+small{display:block;color:#9a9a9a;font-size:14px;margin:0 0 20px}
+#ua{font-size:12px;color:#777;word-break:break-all;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<h1>Test: Welcher Knopf öffnet die Spotify-App?</h1>
+<p>Bitte diese Seite aus Instagram heraus öffnen. Dann jeden Knopf einmal tippen und nach jedem Versuch wieder hierher zurückkommen.</p>
+
+<a class="b" href="https://open.spotify.com/track/7JmKSAJHt5OI72OYY4Ligh"><span>1</span>Normaler Spotify-Link</a>
+<small>So ist der Knopf heute gebaut.</small>
+
+<a class="b" href="spotify:track:7JmKSAJHt5OI72OYY4Ligh"><span>2</span>Direkt in die App</a>
+<small>Spricht die Spotify-App direkt an.</small>
+
+<a class="b" href="instagram://extbrowser/?url=https%3A%2F%2Fopen.spotify.com%2Ftrack%2F7JmKSAJHt5OI72OYY4Ligh"><span>3</span>Raus aus Instagram</a>
+<small>Instagram fragt evtl. „Außerhalb von Instagram öffnen?“ – bitte bestätigen.</small>
+
+<a class="b" href="x-safari-https://open.spotify.com/track/7JmKSAJHt5OI72OYY4Ligh"><span>4</span>Über Safari</a>
+<small>Nur iPhone.</small>
+
+<a class="b" href="intent://open.spotify.com/track/7JmKSAJHt5OI72OYY4Ligh#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url=https%3A%2F%2Fopen.spotify.com%2Ftrack%2F7JmKSAJHt5OI72OYY4Ligh;end"><span>5</span>Android-Weg</a>
+<small>Nur Android.</small>
+
+<div id="ua"></div>
+</main>
+<script>document.getElementById('ua').textContent=navigator.userAgent</script>
+</body>
+</html>
