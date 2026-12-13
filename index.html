@@ -74,9 +74,15 @@ if(/Android/i.test(ua)){sp.href='intent://'+web.slice(8)+'#Intent;scheme=https;p
 const igios=/iPhone|iPad|iPod/.test(ua)&&/Instagram/.test(ua);
 if(igios){document.getElementById('a1').href='spotify:track:'+web.split('/track/')[1];document.getElementById('a2').href='instagram://extbrowser/?url='+encodeURIComponent(web)}
 const ios=/iPhone|iPad|iPod/.test(ua),wait=!/Android/i.test(ua)&&(!ios||/FBAN|FBAV/.test(ua))&&sp.href===web;
+let sent=false;
+const hit=()=>{if(sent||!(on&&window.fbq))return;sent=true;fbq('track','ViewContent',{content_name:'INSEKTEN Spotify-Klick',content_type:'product'})};
+sp.addEventListener('touchstart',hit,{passive:true});
+sp.addEventListener('mousedown',hit);
+addEventListener('pageshow',()=>{sent=false});
 sp.onclick=e=>{
  const ok=on&&window.fbq;
- if(ok)fbq('track','ViewContent',{content_name:'INSEKTEN Spotify-Klick',content_type:'product'});
+ hit();
+ if(ok)fbq('trackCustom','SpotifyKlickSpaet');
  if(igios){document.getElementById('alt').style.display='block'}
  else if(ok&&wait){e.preventDefault();setTimeout(()=>{location.href=web},500)}
 };
